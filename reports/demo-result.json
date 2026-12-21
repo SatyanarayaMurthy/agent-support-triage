@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "classify",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "retrieve",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "route",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "draft",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "ticket": "My account was charged twice and I cannot access billing",
+      "customer_tier": "standard",
+      "policies": [
+        {
+          "id": "P1",
+          "text": "Duplicate charge billing refund requires billing review"
+        },
+        {
+          "id": "P2",
+          "text": "Login account access reset through verified support"
+        }
+      ]
+    },
+    "classify": {
+      "queue": "billing",
+      "scores": {
+        "billing": 3,
+        "access": 2,
+        "technical": 0
+      },
+      "urgent": false
+    },
+    "retrieve": [
+      {
+        "id": "P2",
+        "text": "Login account access reset through verified support",
+        "score": 2
+      },
+      {
+        "id": "P1",
+        "text": "Duplicate charge billing refund requires billing review",
+        "score": 1
+      }
+    ],
+    "route": {
+      "queue": "billing",
+      "human_review": true
+    },
+    "draft": {
+      "draft": "We received your request. A specialist will review it; no refund or access change has been made.",
+      "citations": [
+        "P2",
+        "P1"
+      ],
+      "routing": {
+        "queue": "billing",
+        "human_review": true
+      }
+    }
+  }
+}
